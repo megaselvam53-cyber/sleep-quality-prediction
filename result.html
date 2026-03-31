@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleep Result</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e1b4b, #1d4ed8, #38bdf8);
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 760px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 40px;
+        }
+
+        .top-note {
+            text-align: center;
+            font-size: 16px;
+            color: #e8efff;
+        }
+
+        .score-box {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .good {
+            background: rgba(34, 197, 94, 0.18);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: #dcfce7;
+        }
+
+        .average {
+            background: rgba(251, 191, 36, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            color: #fef3c7;
+        }
+
+        .poor {
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fee2e2;
+        }
+
+        .section {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.10);
+            padding: 18px;
+            border-radius: 18px;
+        }
+
+        .section h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .section p,
+        .section li {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .back-btn {
+            display: block;
+            width: 220px;
+            margin: 24px auto 0;
+            text-align: center;
+            padding: 14px;
+            border-radius: 28px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ec4899, #8b5cf6);
+        }
+
+        .back-btn:hover {
+            opacity: 0.95;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Sleep Analysis Result</h1>
+    <div class="top-note">Model Accuracy: {{ accuracy }}%</div>
+
+    <div class="score-box
+        {% if quality == 'Good' %}good
+        {% elif quality == 'Average' %}average
+        {% else %}poor
+        {% endif %}">
+        Sleep Score: {{ score }}% <br>
+        Sleep Quality: {{ quality }}
+    </div>
+
+    <div class="section">
+        <h3>Entered Values</h3>
+        <p><b>Sleep Hours:</b> {{ sleep_hours }}</p>
+        <p><b>Screen Time:</b> {{ screen_time }} minutes</p>
+        <p><b>Exercise Duration:</b> {{ exercise }} minutes</p>
+        <p><b>Stress Level:</b> {{ stress }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Brief Outcome</h3>
+        <p>{{ summary }}</p>
+    </div>
+
+    <div class="section">
+        <h3>What Should Improve</h3>
+        <ul>
+            {% for tip in tips %}
+                <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <a href="/" class="back-btn">← Back to Input Page</a>
+</div>
+
+</body>
+</html>
